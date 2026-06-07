@@ -5,19 +5,17 @@ Upload a photo or take one with your webcam — the app shows everything embedde
 ## Run it
 
 ```bash
+pip install pillow pillow-heif
 python3 server.py
 ```
 
-That's it. The browser opens automatically at `http://localhost:8787`.
-
-> Requires macOS (uses the built-in `sips` tool for iPhone HEIC photos).  
-> For full metadata on HEIC files: `brew install exiftool`
+The browser opens automatically at `http://localhost:8787`.
 
 ## What it does
 
 **Upload any image** (drag & drop or file picker)
 - JPEG / PNG — metadata extracted directly in the browser, no server needed
-- HEIC (iPhone photos) — converted server-side using macOS's native codec, full EXIF preserved
+- HEIC (iPhone photos) — converted server-side, full EXIF preserved
 
 **Take a photo with your webcam**
 - Live camera viewfinder with a shutter button
@@ -33,15 +31,16 @@ That's it. The browser opens automatically at `http://localhost:8787`.
 ## How it works
 
 ```
-iPhone HEIC  ──►  server.py (sips + exiftool)  ──►  JPEG + EXIF ──┐
-JPEG / PNG   ──►  exif-js (browser)             ──►  EXIF tags   ──┼──►  index.html
-Webcam       ──►  getUserMedia + canvas          ──►  device meta ──┘
-                  + Geolocation API               ──►  GPS coords
+iPhone HEIC  ──►  server.py (pillow-heif)  ──►  JPEG + EXIF ──┐
+JPEG / PNG   ──►  exif-js (browser)        ──►  EXIF tags    ──┼──►  index.html
+Webcam       ──►  getUserMedia + canvas    ──►  device meta  ──┘
+                  + Geolocation API        ──►  GPS coords
 ```
 
 ## Files
 
 ```
-index.html   the app
-server.py    handles HEIC conversion (python3 server.py to start)
+index.html      the app
+server.py       handles HEIC conversion
+requirements.txt  dependencies
 ```
