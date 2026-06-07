@@ -398,7 +398,7 @@
 
       let serverExif = null;
       try {
-        const resp = await fetch('http://localhost:8787/convert-heic', {
+        const resp = await fetch('/convert-heic', {
           method: 'POST',
           headers: { 'Content-Type': 'application/octet-stream' },
           body: arrayBuffer,
